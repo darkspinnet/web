@@ -2013,6 +2013,10 @@ body {
 .level-map-gallery figcaption strong { color: hsl(var(--foreground)); }
 .level-map-legend span { color: hsl(var(--muted-foreground)); font-family: inherit; }
 .level-map-legend b, .level-position-signals b { border-color: hsl(var(--border)); border-radius: 4px; background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+.level-route-legend b.route-area-a { background: #2aaabb; color: #061114; }
+.level-route-legend b.route-area-b { background: #e08080; color: #190909; }
+.level-route-legend b.route-area-c { background: #a78623; color: #161204; }
+.level-route-legend b.route-area-other { background: #666; color: #fff; }
 .level-position-jump { border-color: hsl(var(--border)); background: transparent; }
 .level-position-jump a { border-color: hsl(var(--border)); border-radius: calc(var(--radius) - 2px); color: hsl(var(--muted-foreground)); font-family: inherit; }
 .level-position-jump a:hover { border-color: var(--acid); background: rgba(34,197,94,.08); color: var(--acid); }

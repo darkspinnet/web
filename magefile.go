@@ -11,7 +11,7 @@ import (
 )
 
 // Default builds the production website from the current generated inputs.
-var Default = Build
+var Default = Server
 
 // Hero refreshes the playable hero JSON catalog.
 func Hero() error {

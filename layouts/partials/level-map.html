@@ -12,6 +12,13 @@
   <p class="level-estimate-note">Each image shows a connected area and its authored encounter points.</p>
   {{ end }}
   {{ if $map.run_seed }}
+  <div class="level-map-legend level-route-legend" aria-label="Route section colors">
+    <span><b class="route-area-a">A</b> Section A</span>
+    <span><b class="route-area-b">B</b> Section B</span>
+    <span><b class="route-area-c">C</b> Section C</span>
+    <span><b class="route-area-other">—</b> Unassigned / encounter area</span>
+  </div>
+  <p class="level-estimate-note">Area colors approximate route sections using nearby authored encounter points. A section can span multiple Components; the enemy target applies to its combined population.</p>
   <div class="level-map-legend level-map-filters" role="group" aria-label="Visible minimap markers">
     {{ range slice
       (dict "kind" "destructible" "label" "Destructibles" "icon" true)

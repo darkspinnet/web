@@ -56,6 +56,7 @@ type seededMapObject struct {
 type seededMapGeometry struct {
 	mesh     *navigation.Mesh
 	sections []navigation.MapInfo
+	images   []*image.RGBA
 }
 
 func generateSeededMaps(database *sql.DB, dbPath, mapPath string, seed uint64, levels []levelReport, descriptions map[uint32][]string) error {
@@ -101,7 +102,7 @@ func generateSeededMaps(database *sql.DB, dbPath, mapPath string, seed uint64, l
 			}
 			geometry[base] = nav
 		}
-		if err = generateSeededMission(ctx, database, setup, level, nav, base, seed, descriptions, affixLabels); err != nil {
+		if err = generateSeededMission(ctx, database, setup, level, nav, base, mapPath, seed, descriptions, affixLabels); err != nil {
 			return fmt.Errorf("campaign map %s: %w", level.Slug, err)
 		}
 	}
@@ -141,6 +142,7 @@ func renderSeededGeometry(ctx context.Context, store *contentsqlite.Store, mapPa
 			return seededMapGeometry{}, closeErr
 		}
 		geometry.sections = append(geometry.sections, section.Info)
+		geometry.images = append(geometry.images, section.Image)
 	}
 	return geometry, nil
 }
@@ -189,7 +191,7 @@ func orderSeededMapSections(levelMap *campaignMap) {
 	levelMap.Sections = ordered
 }
 
-func generateSeededMission(ctx context.Context, database *sql.DB, setup *game.CampaignSetup, level *levelReport, nav seededMapGeometry, base string, seed uint64, descriptions map[uint32][]string, affixLabels map[string]string) error {
+func generateSeededMission(ctx context.Context, database *sql.DB, setup *game.CampaignSetup, level *levelReport, nav seededMapGeometry, base, mapPath string, seed uint64, descriptions map[uint32][]string, affixLabels map[string]string) error {
 	stage := uint32(level.Progression)
 	director, err := setup.Execute(ctx, game.GameplayBinding{
 		Level: level.Name, Mode: game.ModeChain, Difficulty: stage, ChainLevelIndex: stage,
@@ -252,6 +254,9 @@ func generateSeededMission(ctx context.Context, database *sql.DB, setup *game.Ca
 		levelMap.Sections = append(levelMap.Sections, campaignMapSection{
 			ComponentID: section.ComponentID, ImageURL: "/maps/" + base + "/" + seededBackground(section.ComponentID),
 		})
+	}
+	if err = colorSeededRouteAreas(levelMap, nav, director, mapPath, level.Slug); err != nil {
+		return err
 	}
 	if err = addSeededMapObjects(levelMap, nav, director); err != nil {
 		return err
