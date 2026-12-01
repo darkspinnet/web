@@ -1,0 +1,30 @@
+.support-hero { border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+.support-hero h1 { font-size: clamp(2rem,4vw,3.5rem); }
+.support-hero p { font-size: 1rem; line-height: 1.65; max-width: 64ch; }
+.support-guide-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 24px; margin: 32px 0 64px; }
+.support-guide-card { display: block; padding: 28px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+.support-guide-card:hover { border-color: var(--cyan); }
+.support-guide-card span { color: var(--cyan); font-size: .875rem; letter-spacing: .08em; }
+.support-guide-card h2 { font-size: 1.5rem; margin: 16px 0; }
+.support-guide-card p { color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.support-guide-card strong { display: block; margin-top: 24px; color: var(--acid); font-size: 1rem; }
+.support-layout { display: grid; grid-template-columns: minmax(200px,260px) minmax(0,760px); gap: clamp(24px,4vw,64px); margin: 32px 0 64px; align-items: start; }
+.support-toc { position: sticky; top: 100px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.support-toc h2 { margin: 0 0 16px; font-size: 1rem; }
+.support-toc ul { padding-left: 16px; list-style: disc; }
+.support-toc li { margin: 12px 0; }
+.support-toc a { color: var(--cyan); font-size: .875rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.support-toc > a { display: block; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
+.support-article { color: var(--ink); font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.support-article h2 { color: #fff; font-size: 1.6rem; line-height: 1.3; margin: 40px 0 18px; scroll-margin-top: 100px; }
+.support-article h2:first-child { margin-top: 0; }
+.support-article h3 { font-size: 1.15rem; margin: 24px 0 12px; }
+.support-article p { margin: 0 0 20px; }
+.support-article ul,.support-article ol { padding-left: 24px; margin: 16px 0 24px; list-style-position: outside; }
+.support-article ul { list-style-type: disc; }
+.support-article ol { list-style-type: decimal; }
+.support-article li { margin: 12px 0; }
+.support-article a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.support-article strong { color: #fff; }
+.support-article a:focus-visible,.support-toc a:focus-visible,.support-guide-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+@media(max-width:900px) { .support-layout { grid-template-columns: 1fr; } .support-toc { position: static; } }

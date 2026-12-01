@@ -1,0 +1,4 @@
+{{ define "main" }}
+<header class="page-hero support-hero"><div><p class="eyebrow"><a href="{{ "support/" | relURL }}">SUPPORT</a> // LAUNCHING THE GAME</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div></header>
+<div class="support-layout"><aside class="support-toc"><nav aria-label="On this page"><h2>On this page</h2>{{ .TableOfContents }}</nav><a href="{{ "download/" | relURL }}">Download Darkspinner</a></aside><article class="support-article">{{ .Content }}</article></div>
+{{ end }}

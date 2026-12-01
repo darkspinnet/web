@@ -1,0 +1,6 @@
+{{ define "main" }}
+<header class="page-hero support-hero"><div><p class="eyebrow">DARK SPIN // PLAYER SUPPORT</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div></header>
+<section class="support-guide-grid" aria-label="Troubleshooting guides">
+{{ range .Pages }}<a class="support-guide-card" href="{{ .RelPermalink }}"><span>LAUNCHING THE GAME</span><h2>{{ .Title }}</h2><p>{{ .Description }}</p><strong>Read the guide</strong></a>{{ end }}
+</section>
+{{ end }}
