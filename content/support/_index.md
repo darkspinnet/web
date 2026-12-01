@@ -1,4 +1,4 @@
 +++
 title = "Support"
-description = "Help getting Darkspinner and Darkspore running, with practical steps for common launch problems."
+description = "Help getting Darkspinner and the game running, with practical steps for common launch problems."
 +++

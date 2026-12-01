@@ -5,7 +5,7 @@ description = "What Fang does, why Windows can block it, and what to do when the
 
 ## What is Fang?
 
-Fang is a small helper included with Darkspinner. It connects the original Darkspore game to Dark Spin and provides the compatibility features needed to play. Darkspinner loads it when you press **PLAY**. It works while the game is running, without replacing the original game files.
+Fang is a small helper included with Darkspinner. It connects the original game to Dark Spin and provides the compatibility features needed to play. Darkspinner loads it when you press **PLAY**. It works while the game is running, without replacing the original game files.
 
 You might see two names in a Windows message:
 
@@ -33,8 +33,6 @@ Open **Windows Security > App & browser control > Smart App Control settings**. 
 
 Microsoft currently provides no exception for a single app in Smart App Control. The preferred option is to use an updated, trusted release or [ask us for help](#still-stuck). If you choose to turn Smart App Control **Off** on your own PC, that reduces protection for other apps too. Read the confirmation on your device before changing it; whether you can turn it back on depends on your Windows version. Then reopen Darkspinner and try again. See [Microsoft's Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
 
-On a work or school PC, ask the administrator to review the block. Running the launcher as administrator does not grant an exception to an application-control policy.
-
 ## Fang is missing or disappears after launch
 
 Darkspinner normally restores its own copy of **fang.dll** automatically. If it remains missing, or disappears again, security software may have quarantined it.
@@ -45,7 +43,7 @@ Restart Darkspinner so it can restore the helper, then try **PLAY**. If Fang is 
 
 ## Windows shows “Bad Image” for fang.dll
 
-A **Darkspore.exe — Bad Image** window naming **fang.dll**, including reports with **0xc0e90002**, means Windows could not load Fang. It does not necessarily mean your game installation is damaged.
+A **Bad Image** window naming **fang.dll**, including reports with **0xc0e90002**, means Windows could not load Fang. It does not necessarily mean your game installation is damaged.
 
 First check for the Windows security warnings described above. If there is no matching block, close Darkspinner, install the latest official release, and retry. If the error continues, send us the complete message and a diagnostic report so we can distinguish a policy block from a damaged or incompatible helper. Do not replace shipped game DLLs or download a standalone Fang DLL.
 
